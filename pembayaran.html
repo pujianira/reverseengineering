@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paxel - Ringkasan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            padding: 15px 50px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #6B4FBF, #FF6B35);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text strong {
+            color: #6B4FBF;
+            font-size: 20px;
+        }
+
+        .logo-text small {
+            color: #999;
+            font-size: 11px;
+        }
+
+        .logo-img {
+            height: 40px;
+            width: auto;
+            display: block;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: #6B4FBF;
+        }
+
+        .dropdown::after {
+            content: ' ▾';
+            font-size: 12px;
+        }
+
+        /* Progress Steps */
+        .progress-container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            margin-bottom: 60px;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #E8E8E8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .step.active .step-icon,
+        .step.completed .step-icon {
+            background: white;
+            border: 3px solid #FF9800;
+            box-shadow: 0 4px 15px rgba(255, 152, 0, 0.3);
+        }
+
+        .step.active .step-icon::after,
+        .step.completed .step-icon::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 20px;
+            height: 20px;
+            background: #FF9800;
+            border-radius: 50%;
+            border: 3px solid white;
+        }
+
+        .step-label {
+            font-size: 14px;
+            color: #999;
+            font-weight: 500;
+        }
+
+        .step.active .step-label,
+        .step.completed .step-label {
+            color: #6B4FBF;
+            font-weight: 600;
+        }
+
+        .progress-line {
+            position: absolute;
+            top: 30px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #E8E8E8;
+            z-index: 1;
+        }
+
+        .progress-line-fill {
+            height: 100%;
+            background: #FF9800;
+            width: 66%;
+            transition: width 0.5s;
+        }
+
+        /* Content Container */
+        .content-container {
+            max-width: 900px;
+            margin: 0 auto 50px;
+            padding: 0 20px;
+        }
+
+        /* Info Card */
+        .info-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+        }
+
+        .info-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .info-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #6B4FBF;
+        }
+
+        .info-title.red {
+            color: #E53935;
+        }
+
+        .edit-link {
+            color: #6B4FBF;
+            text-decoration: none;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .edit-link:hover {
+            text-decoration: underline;
+        }
+
+        .info-row {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .info-value {
+            color: #333;
+            font-size: 14px;
+        }
+
+        .address-box {
+            background: #F8F9FA;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .address-title {
+            color: #6B4FBF;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .address-text {
+            color: #666;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* Detail Section */
+        .detail-section {
+            margin-top: 20px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            font-size: 14px;
+        }
+
+        .detail-label {
+            color: #666;
+        }
+
+        .detail-value {
+            color: #333;
+            font-weight: 500;
+        }
+
+        /* Payment Section */
+        .payment-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .payment-method {
+            padding: 20px 0;
+        }
+
+        .payment-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .method-option {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border: 2px solid #E0E0E0;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .method-option:hover {
+            border-color: #6B4FBF;
+        }
+
+        .method-option.selected {
+            border-color: #6B4FBF;
+            background: #F3F0FF;
+        }
+
+        .method-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #6B4FBF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+
+        .method-icon.cash {
+            background: #4CAF50;
+        }
+
+        .method-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .payment-detail {
+            padding: 20px 0;
+        }
+
+        .payment-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            font-size: 14px;
+        }
+
+        .payment-item-label {
+            color: #666;
+        }
+
+        .payment-item-value {
+            color: #333;
+            font-weight: 500;
+        }
+
+        .payment-item.total {
+            border-top: 2px solid #E0E0E0;
+            margin-top: 10px;
+            padding-top: 15px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .payment-item.total .payment-item-value {
+            color: #6B4FBF;
+        }
+
+        /* Buttons */
+        .button-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #6B4FBF;
+            padding: 15px;
+            border: 2px solid #6B4FBF;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #F3F0FF;
+        }
+
+        .btn-submit {
+            background: #6B4FBF;
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-submit:hover {
+            background: #5A3FA8;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(107, 79, 191, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: #2C2C2C;
+            color: white;
+            padding: 50px 50px 30px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 16px;
+            color: #fff;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-section ul li a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: white;
+        }
+
+        .footer-section p {
+            color: #ccc;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #444;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .social-icon:hover {
+            background: #6B4FBF;
+            transform: translateY(-3px);
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo-icon {
+            width: 35px;
+            height: 35px;
+            background: white;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6B4FBF;
+            font-weight: bold;
+        }
+
+        .chat-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 50px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .chat-widget:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+        }
+
+        .chat-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6B4FBF, #FF6B35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .chat-text {
+            font-size: 13px;
+        }
+
+        .chat-text strong {
+            display: block;
+            color: #333;
+            margin-bottom: 2px;
+        }
+
+        .chat-text small {
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .content-container {
+                padding: 0 15px;
+            }
+
+            .info-card {
+                padding: 20px;
+            }
+
+            .payment-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .steps {
+                justify-content: space-around;
+            }
+
+            .step-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+
+            .step-label {
+                font-size: 12px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .button-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="wf-roboto-n4-active wf-active">
+    <!-- Header -->
+    <header>
+        <a href="index.html" class="logo" aria-label="Kembali ke beranda">
+            <img src="assets/logo.png" alt="Paxel" class="logo-img">
+        </a>
+        <nav>
+            <a href="#cari">🔍 Cari</a>
+            <a href="#tentang" class="dropdown">Tentang Paxel</a>
+            <a href="#layanan" class="dropdown">Layanan Kami</a>
+            <a href="#kemitraan" class="dropdown">Kemitraan</a>
+            <a href="#download">Download</a>
+            <a href="#lacak">Lacak Pengiriman</a>
+            <a href="#karir">Karir</a>
+            <a href="#language">🌐 ID</a>
+        </nav>
+    </header>
+
+    <!-- Progress Steps -->
+    <div class="progress-container">
+        <div class="steps">
+            <div class="progress-line">
+                <div class="progress-line-fill"></div>
+            </div>
+            
+            <div class="step completed">
+                <div class="step-icon">📝</div>
+                <div class="step-label">Detil Pengiriman</div>
+            </div>
+            
+            <div class="step completed">
+                <div class="step-icon">📋</div>
+                <div class="step-label">Ringkasan</div>
+            </div>
+            
+            <div class="step active">
+                <div class="step-icon">💳</div>
+                <div class="step-label">Pembayaran</div>
+            </div>
+            
+            <div class="step">
+                <div class="step-icon">✅</div>
+                <div class="step-label">Selesai</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Content -->
+    <div class="content-container">
+        <!-- Pembayaran -->
+        <div class="info-card">
+            <div class="payment-grid">
+                <div class="payment-method">
+                    <div class="payment-title">Pembayaran</div>
+                    <div class="method-option selected">
+                        <div class="method-icon">💳</div>
+                        <div class="method-name">QRIS</div>
+                    </div>
+                    <div class="method-option">
+                        <div class="method-icon cash">💵</div>
+                        <div class="method-name">Cash on Pickup</div>
+                    </div>
+                </div>
+
+                <div class="payment-detail">
+                    <div class="payment-title">Detil Pembayaran</div>
+                    <div class="payment-item">
+                        <div class="payment-item-label">Biaya Kirim (Sameday)</div>
+                        <div class="payment-item-value">Rp. 20.000</div>
+                    </div>
+                    <div class="payment-item">
+                        <div class="payment-item-label">Biaya Admin 💡</div>
+                        <div class="payment-item-value">Rp. 200</div>
+                    </div>
+                    <div class="payment-item total">
+                        <div class="payment-item-label">Total Pembayaran</div>
+                        <div class="payment-item-value">Rp. 20.200</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Buttons -->
+        <div class="button-row">
+            <button type="button" class="btn-secondary" onclick="history.back()">Sebelumnya</button>
+            <button type="button" class="btn-submit" onclick="submitOrder()">Lanjutkan</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Tentang Paxel</h3>
+                <ul>
+                    <li><a href="#">Layanan Kami</a></li>
+                    <li><a href="#">Pusat Informasi Paxel</a></li>
+                    <li><a href="#">Berita & Promo</a></li>
+                    <li><a href="#">#AntarkanKebaikan</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Tentang Kemitraan</h3>
+                <ul>
+                    <li><a href="#">Corporate</a></li>
+                    <li><a href="#">Mitra PaxelCo</a></li>
+                    <li><a href="#">PaxelBig</a></li>
+                    <li><a href="#">PaxelBox</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Bantuan</h3>
+                <ul>
+                    <li><a href="#">Cek Ongkir</a></li>
+                    <li><a href="#">Cek Resi</a></li>
+                </ul>
+                <h3 style="margin-top: 30px;">Syarat & Ketentuan</h3>
+                <ul>
+                    <li><a href="#">Kebijakan Privasi</a></li>
+                    <li><a href="#">Karir</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Layanan Pengaduan Konsumen</h3>
+                <p>PT. Global Unggul Mandiri Sejahtera</p>
+                <p>wehearyou@paxel.co</p>
+                <p style="margin-top: 15px;">Direktorat Jenderal Perlindungan Konsumen dan Tertib Niaga</p>
+                <p>Kementerian Perdagangan Republik Indonesia</p>
+                <p>Whatsapp Ditjen PTKN : <strong>0853 1111 1010</strong></p>
+                
+                <h3 style="margin-top: 30px;">Ikuti Kami</h3>
+                <div class="social-icons">
+                    <div class="social-icon">f</div>
+                    <div class="social-icon">📷</div>
+                    <div class="social-icon">📧</div>
+                    <div class="social-icon">𝕏</div>
+                    <div class="social-icon">🎵</div>
+                </div>
+            </div>
+        </div>
+        
+        <div style="border-top: 1px solid #444; padding-top: 30px; margin-top: 30px;">
+                <div class="footer-logo">
+                    <img src="assets/logo.png" alt="Paxel" class="logo-img">
+                </div>
+        </div>
+    </footer>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget">
+        <div class="chat-avatar">👤</div>
+        <div class="chat-text">
+            <strong>HERA Paxel Assistance</strong>
+            <small>Pelayanan CE : Senin-Sabtu 08:30...</small>
+        </div>
+    </div>
+
+    <script>
+        // Payment method selection
+        const methodOptions = document.querySelectorAll('.method-option');
+        methodOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                methodOptions.forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        // Submit order
+        function submitOrder() {
+            // Animate progress
+            const progressFill = document.querySelector('.progress-line-fill');
+            progressFill.style.width = '100%';
+            
+            // Update steps
+            const steps = document.querySelectorAll('.step');
+            setTimeout(() => {
+                steps[2].classList.remove('active');
+                steps[2].classList.add('completed');
+                steps[3].classList.add('active');
+                alert('Pembayaran berhasil! Menuju ke halaman Selesai...');
+            }, 500);
+        }
+
+        // Chat widget
+        document.querySelector('.chat-widget').addEventListener('click', function() {
+            alert('Membuka chat dengan HERA Paxel Assistance...');
+        });
+    </script>
+</body>
+</html>

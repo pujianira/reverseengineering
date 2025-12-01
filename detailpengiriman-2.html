@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paxel - Detail Pengiriman</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            padding: 15px 50px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #6B4FBF, #FF6B35);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text strong {
+            color: #6B4FBF;
+            font-size: 20px;
+        }
+
+        .logo-text small {
+            color: #999;
+            font-size: 11px;
+        }
+
+        .logo-img {
+            height: 40px;
+            width: auto;
+            display: block;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: #6B4FBF;
+        }
+
+        .dropdown::after {
+            content: ' ▾';
+            font-size: 12px;
+        }
+
+        /* Progress Steps */
+        .progress-container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            margin-bottom: 60px;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #E8E8E8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .step.active .step-icon,
+        .step.completed .step-icon {
+            background: white;
+            border: 3px solid #FF9800;
+            box-shadow: 0 4px 15px rgba(255, 152, 0, 0.3);
+        }
+
+        .step.active .step-icon::after,
+        .step.completed .step-icon::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 20px;
+            height: 20px;
+            background: #FF9800;
+            border-radius: 50%;
+            border: 3px solid white;
+        }
+
+        .step-label {
+            font-size: 14px;
+            color: #999;
+            font-weight: 500;
+        }
+
+        .step.active .step-label,
+        .step.completed .step-label {
+            color: #6B4FBF;
+            font-weight: 600;
+        }
+
+        .progress-line {
+            position: absolute;
+            top: 30px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #E8E8E8;
+            z-index: 1;
+        }
+
+        .progress-line-fill {
+            height: 100%;
+            background: #FF9800;
+            width: 0%;
+            transition: width 0.5s;
+        }
+
+        /* Form Container */
+        .form-container {
+            max-width: 900px;
+            margin: 0 auto 50px;
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+        }
+
+        .section-group {
+            background: #F8F9FA;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 0;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .required {
+            color: #FF6B35;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border 0.3s;
+            background: white;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #6B4FBF;
+        }
+
+        .form-group select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath fill='%23666' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            cursor: pointer;
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #FF9800;
+            font-size: 18px;
+        }
+
+        .input-with-icon input {
+            padding-left: 45px;
+        }
+
+        /* Package Size Cards */
+        .package-label {
+            display: block;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .package-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .package-card {
+            background: white;
+            border: 2px solid #E0E0E0;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .package-card:hover {
+            border-color: #6B4FBF;
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(107, 79, 191, 0.2);
+        }
+
+        .package-card.selected {
+            border-color: #6B4FBF;
+            background: #F3F0FF;
+        }
+
+        .package-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .package-weight {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #FFF3E0;
+            color: #FF9800;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .package-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .package-price {
+            color: #6B4FBF;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .package-size {
+            color: #999;
+            font-size: 12px;
+        }
+
+        /* Additional Services */
+        .service-box {
+            background: white;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .service-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .service-checkbox {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .service-price {
+            color: #666;
+            font-weight: 600;
+        }
+
+        .add-service-box {
+            background: #F8F9FA;
+            border: 1px dashed #CCC;
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .add-service-box:hover {
+            background: #E8E9EA;
+        }
+
+        .add-link {
+            color: #6B4FBF;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .btn-pecah {
+            background: white;
+            border: 1px solid #6B4FBF;
+            color: #6B4FBF;
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-pecah:hover {
+            background: #F3F0FF;
+        }
+
+        /* Buttons */
+        .button-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #6B4FBF;
+            padding: 15px;
+            border: 2px solid #6B4FBF;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #F3F0FF;
+        }
+
+        .btn-submit {
+            background: #6B4FBF;
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-submit:hover {
+            background: #5A3FA8;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(107, 79, 191, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: #2C2C2C;
+            color: white;
+            padding: 50px 50px 30px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 16px;
+            color: #fff;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-section ul li a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: white;
+        }
+
+        .footer-section p {
+            color: #ccc;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #444;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .social-icon:hover {
+            background: #6B4FBF;
+            transform: translateY(-3px);
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo-icon {
+            width: 35px;
+            height: 35px;
+            background: white;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6B4FBF;
+            font-weight: bold;
+        }
+
+        .chat-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 50px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .chat-widget:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+        }
+
+        .chat-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6B4FBF, #FF6B35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .chat-text {
+            font-size: 13px;
+        }
+
+        .chat-text strong {
+            display: block;
+            color: #333;
+            margin-bottom: 2px;
+        }
+
+        .chat-text small {
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .form-container {
+                padding: 25px;
+                margin: 0 15px 30px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .package-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .steps {
+                justify-content: space-around;
+            }
+
+            .step-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+
+            .step-label {
+                font-size: 12px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .button-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <a href="index.html" class="logo" aria-label="Kembali ke beranda">
+            <img src="assets/logo.png" alt="Paxel" class="logo-img">
+        </a>
+        <nav>
+            <a href="#cari">🔍 Cari</a>
+            <a href="#tentang" class="dropdown">Tentang Paxel</a>
+            <a href="#layanan" class="dropdown">Layanan Kami</a>
+            <a href="#kemitraan" class="dropdown">Kemitraan</a>
+            <a href="#download">Download</a>
+            <a href="#lacak">Lacak Pengiriman</a>
+            <a href="#karir">Karir</a>
+            <a href="#language">🌐 ID</a>
+        </nav>
+    </header>
+
+    <!-- Progress Steps -->
+    <div class="progress-container">
+        <div class="steps">
+            <div class="progress-line">
+                <div class="progress-line-fill"></div>
+            </div>
+            
+            <div class="step active">
+                <div class="step-icon">📝</div>
+                <div class="step-label">Detil Pengiriman</div>
+            </div>
+            
+            <div class="step">
+                <div class="step-icon">📋</div>
+                <div class="step-label">Ringkasan</div>
+            </div>
+            
+            <div class="step">
+                <div class="step-icon">💳</div>
+                <div class="step-label">Pembayaran</div>
+            </div>
+            
+            <div class="step">
+                <div class="step-icon">✅</div>
+                <div class="step-label">Selesai</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Form -->
+    <div class="form-container">
+        <form id="shippingForm">
+            <!-- Waktu & Estimasi -->
+            <div class="section-group">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Waktu Penjemputan</label>
+                        <div class="input-with-icon">
+                            <span class="input-icon">📅</span>
+                            <input type="text" value="Pilih Waktu Penjemputan" readonly>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Estimasi Tiba</label>
+                        <div class="input-with-icon">
+                            <span class="input-icon">📅</span>
+                            <input type="text" value="Estimasi Tiba Tidak Diket" readonly>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ukuran Paket -->
+            <div class="section-group">
+                <label class="package-label">Ukuran Paket <span class="required">*</span></label>
+                <div class="package-grid">
+                    <div class="package-card">
+                        <div class="package-weight">5 kg</div>
+                        <div class="package-icon">📦</div>
+                        <div class="package-name">Small</div>
+                        <div class="package-price">Rp. 20.000</div>
+                        <div class="package-size">20x20x8 cm</div>
+                    </div>
+                    <div class="package-card">
+                        <div class="package-weight">5 kg</div>
+                        <div class="package-icon">📦</div>
+                        <div class="package-name">Medium</div>
+                        <div class="package-price">Rp. 31.000</div>
+                        <div class="package-size">30x22x12 cm</div>
+                    </div>
+                    <div class="package-card selected">
+                        <div class="package-weight">5 kg</div>
+                        <div class="package-icon">📦</div>
+                        <div class="package-name">Large</div>
+                        <div class="package-price">Rp. 37.000</div>
+                        <div class="package-size">35x30x25 cm</div>
+                    </div>
+                    <div class="package-card">
+                        <div class="package-weight">5 kg</div>
+                        <div class="package-icon">📦</div>
+                        <div class="package-name">Custom</div>
+                        <div class="package-price">Maximum</div>
+                        <div class="package-size">50x50x50 cm</div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Tipe Barang</label>
+                        <div class="input-with-icon">
+                            <span class="input-icon">📦</span>
+                            <select>
+                                <option>Pilih tipe barang</option>
+                                <option>Dokumen</option>
+                                <option>Pakaian</option>
+                                <option>Elektronik</option>
+                                <option>Makanan</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <button type="button" class="btn-pecah">Pecah belah</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Layanan Tambahan -->
+            <div class="section-group">
+                <label class="package-label">Layanan Tambahan</label>
+                <div class="service-box">
+                    <div class="service-info">
+                        <input type="checkbox" class="service-checkbox">
+                        <span>Asuransi</span>
+                    </div>
+                    <span class="service-price">Rp. 0</span>
+                </div>
+            </div>
+
+            <!-- Kemasan Tambahan -->
+            <div class="section-group">
+                <label class="package-label">Kemasan Tambahan</label>
+                <div class="add-service-box">
+                    <span>Tidak ada kemasan tambahan</span>
+                    <a href="#" class="add-link">Tambah</a>
+                </div>
+            </div>
+
+            <div class="button-row">
+                <button type="button" class="btn-secondary" onclick="history.back()">Sebelumnya</button>
+                <!-- <button type="submit" class="btn-submit">Lanjutkan</button> -->
+                <button class="btn-submit" onclick="window.location.href='ringkasan.html'">Lanjutkan</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Tentang Paxel</h3>
+                <ul>
+                    <li><a href="#">Layanan Kami</a></li>
+                    <li><a href="#">Pusat Informasi Paxel</a></li>
+                    <li><a href="#">Berita & Promo</a></li>
+                    <li><a href="#">#AntarkanKebaikan</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Tentang Kemitraan</h3>
+                <ul>
+                    <li><a href="#">Corporate</a></li>
+                    <li><a href="#">Mitra PaxelCo</a></li>
+                    <li><a href="#">PaxelBig</a></li>
+                    <li><a href="#">PaxelBox</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Bantuan</h3>
+                <ul>
+                    <li><a href="#">Cek Ongkir</a></li>
+                    <li><a href="#">Cek Resi</a></li>
+                </ul>
+                <h3 style="margin-top: 30px;">Syarat & Ketentuan</h3>
+                <ul>
+                    <li><a href="#">Kebijakan Privasi</a></li>
+                    <li><a href="#">Karir</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Layanan Pengaduan Konsumen</h3>
+                <p>PT. Global Unggul Mandiri Sejahtera</p>
+                <p>wehearyou@paxel.co</p>
+                <p style="margin-top: 15px;">Direktorat Jenderal Perlindungan Konsumen dan Tertib Niaga</p>
+                <p>Kementerian Perdagangan Republik Indonesia</p>
+                <p>Whatsapp Ditjen PTKN : <strong>0853 1111 1010</strong></p>
+                
+                <h3 style="margin-top: 30px;">Ikuti Kami</h3>
+                <div class="social-icons">
+                    <div class="social-icon">f</div>
+                    <div class="social-icon">📷</div>
+                    <div class="social-icon">📧</div>
+                    <div class="social-icon">𝕏</div>
+                    <div class="social-icon">🎵</div>
+                </div>
+            </div>
+        </div>
+        
+        <div style="border-top: 1px solid #444; padding-top: 30px; margin-top: 30px;">
+            <div class="footer-logo">
+                <img src="assets/logo.png" alt="Paxel" class="logo-img">
+        </div>
+    </footer>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget">
+        <div class="chat-avatar">👤</div>
+        <div class="chat-text">
+            <strong>HERA Paxel Assistance</strong>
+            <small>Pelayanan CE : Senin-Sabtu 08:30...</small>
+        </div>
+    </div>
+
+    <script>
+        // Package card selection
+        const packageCards = document.querySelectorAll('.package-card');
+        packageCards.forEach(card => {
+            card.addEventListener('click', function() {
+                packageCards.forEach(c => c.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        // Form handling
+        document.getElementById('shippingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Animate progress: move from Detil Pengiriman -> Ringkasan
+            const progressFill = document.querySelector('.progress-line-fill');
+            progressFill.style.width = '33%';
+
+            // Update steps
+            const steps = document.querySelectorAll('.step');
+            setTimeout(() => {
+                // mark first step completed and activate second
+                steps[0].classList.remove('active');
+                steps[0].classList.add('completed');
+                steps[1].classList.add('active');
+                alert('Menuju ke halaman Ringkasan...');
+            }, 300);
+        });
+
+        // Chat widget
+        document.querySelector('.chat-widget').addEventListener('click', function() {
+            alert('Membuka chat dengan HERA Paxel Assistance...');
+        });
+    </script>
+</body>
+</html>
